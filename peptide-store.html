@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PeptideLab Research Supply Co.</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+  --bg: #0a0e14;
+  --surface: #111620;
+  --surface2: #181f2e;
+  --border: #1e2a3a;
+  --accent: #00d4ff;
+  --accent2: #0099cc;
+  --warn: #f5a623;
+  --text: #d0dce8;
+  --text-muted: #6b7f96;
+  --text-bright: #ffffff;
+  --green: #00c48c;
+  --red: #ff4d6d;
+  --admin-bg: #090c10;
+  --admin-surface: #0e1219;
+  --admin-border: #182030;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Space Grotesk', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+/* ─── SHARED ─── */
+.mono { font-family: 'Space Mono', monospace; }
+.btn-primary { background: var(--accent); color: var(--bg); border: none; border-radius: 8px; padding: 10px 20px; font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; transition: opacity .2s; }
+.btn-primary:hover { opacity: .85; }
+.btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--text-muted); border-radius: 8px; padding: 9px 18px; font-family: 'Space Grotesk', sans-serif; font-size: 14px; cursor: pointer; transition: border-color .2s, color .2s; }
+.btn-ghost:hover { border-color: var(--accent); color: var(--text-bright); }
+.btn-danger { background: rgba(255,77,109,.12); border: 1px solid var(--red); color: var(--red); border-radius: 8px; padding: 7px 14px; font-family: 'Space Grotesk', sans-serif; font-size: 13px; cursor: pointer; transition: background .2s; }
+.btn-danger:hover { background: rgba(255,77,109,.22); }
+.icon-btn { background: none; border: none; cursor: pointer; padding: 6px; border-radius: 6px; font-size: 16px; transition: background .15s; }
+.icon-btn:hover { background: var(--surface2); }
+
+/* ─── DISCLAIMER ─── */
+.disclaimer-banner { background: linear-gradient(90deg,#1a0a00,#2a1500,#1a0a00); border-bottom: 1px solid var(--warn); padding: 9px 24px; text-align: center; font-family: 'Space Mono', monospace; font-size: 11px; color: var(--warn); letter-spacing: .06em; text-transform: uppercase; }
+
+/* ─── NAV ─── */
+nav { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0 40px; display: flex; align-items: center; justify-content: space-between; height: 64px; position: sticky; top: 0; z-index: 100; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo-icon { width: 36px; height: 36px; background: linear-gradient(135deg,var(--accent),var(--accent2)); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+.logo-text { font-size: 17px; font-weight: 700; color: var(--text-bright); letter-spacing: -.02em; }
+.logo-text span { color: var(--accent); }
+nav ul { list-style: none; display: flex; gap: 32px; }
+nav ul a { text-decoration: none; color: var(--text-muted); font-size: 14px; font-weight: 500; transition: color .2s; }
+nav ul a:hover { color: var(--text-bright); }
+.nav-right { display: flex; align-items: center; gap: 10px; }
+.cart-btn { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; color: var(--text); padding: 8px 16px; font-family: 'Space Grotesk', sans-serif; font-size: 14px; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: border-color .2s; }
+.cart-btn:hover { border-color: var(--accent); color: var(--text-bright); }
+.cart-count { background: var(--accent); color: var(--bg); font-size: 11px; font-weight: 700; border-radius: 99px; padding: 1px 6px; font-family: 'Space Mono', monospace; }
+.admin-toggle { background: rgba(0,212,255,.08); border: 1px solid rgba(0,212,255,.25); border-radius: 8px; color: var(--accent); padding: 8px 16px; font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: background .2s; }
+.admin-toggle:hover { background: rgba(0,212,255,.15); }
+
+/* ─── HERO ─── */
+.hero { padding: 72px 40px 52px; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.hero-eyebrow { font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: .12em; color: var(--accent); text-transform: uppercase; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+.hero-eyebrow::before { content:''; display: inline-block; width: 24px; height: 1px; background: var(--accent); }
+h1 { font-size: 50px; font-weight: 700; color: var(--text-bright); line-height: 1.05; letter-spacing: -.03em; margin-bottom: 20px; }
+h1 em { font-style: normal; color: var(--accent); }
+.hero-desc { color: var(--text-muted); font-size: 16px; line-height: 1.7; margin-bottom: 32px; }
+.hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 12px 24px; font-family: 'Space Grotesk', sans-serif; font-size: 15px; cursor: pointer; transition: border-color .2s, color .2s; text-decoration: none; display: inline-block; }
+.btn-outline:hover { border-color: var(--accent); color: var(--text-bright); }
+.hero-visual { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px; position: relative; overflow: hidden; }
+.hero-visual::before { content:''; position: absolute; top:-40px; right:-40px; width:200px; height:200px; background: radial-gradient(circle,rgba(0,212,255,.08) 0%,transparent 70%); pointer-events:none; }
+.molecule-label { font-family:'Space Mono',monospace; font-size:10px; color:var(--text-muted); letter-spacing:.08em; text-transform:uppercase; margin-bottom:14px; }
+.stats-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1px; background:var(--border); border-radius:8px; overflow:hidden; margin-top:16px; }
+.stat { background:var(--surface2); padding:14px; text-align:center; }
+.stat-num { font-family:'Space Mono',monospace; font-size:20px; font-weight:700; color:var(--accent); display:block; margin-bottom:2px; }
+.stat-label { font-size:10px; color:var(--text-muted); text-transform:uppercase; letter-spacing:.06em; }
+
+/* ─── DISCLAIMER BOX ─── */
+.disclaimer-box { max-width:1200px; margin:0 auto 52px; padding:0 40px; }
+.disclaimer-inner { background:linear-gradient(135deg,#1a1000,#200d00); border:1px solid #3d2200; border-left:4px solid var(--warn); border-radius:12px; padding:22px 26px; display:flex; gap:14px; align-items:flex-start; }
+.disclaimer-icon { font-size:22px; flex-shrink:0; margin-top:2px; }
+.disclaimer-text h3 { color:var(--warn); font-size:13px; font-weight:600; margin-bottom:5px; text-transform:uppercase; letter-spacing:.06em; font-family:'Space Mono',monospace; }
+.disclaimer-text p { color:#b08040; font-size:12px; line-height:1.6; }
+
+/* ─── SECTION ─── */
+.section { max-width:1200px; margin:0 auto 72px; padding:0 40px; }
+.section-header { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:28px; gap:16px; flex-wrap:wrap; }
+h2 { font-size:26px; font-weight:700; color:var(--text-bright); letter-spacing:-.02em; }
+.section-link { font-family:'Space Mono',monospace; font-size:12px; color:var(--accent); text-decoration:none; text-transform:uppercase; letter-spacing:.08em; }
+
+/* ─── FILTER BAR ─── */
+.filter-bar { display:flex; gap:8px; margin-bottom:28px; flex-wrap:wrap; }
+.filter-chip { background:var(--surface2); border:1px solid var(--border); border-radius:99px; padding:6px 16px; font-size:13px; color:var(--text-muted); cursor:pointer; transition:all .2s; font-family:'Space Grotesk',sans-serif; }
+.filter-chip:hover,.filter-chip.active { background:rgba(0,212,255,.1); border-color:var(--accent); color:var(--accent); }
+
+/* ─── PRODUCT GRID ─── */
+.product-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.product-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; overflow:hidden; transition:border-color .2s,transform .15s; display:flex; flex-direction:column; }
+.product-card:hover { border-color:rgba(0,212,255,.3); transform:translateY(-2px); }
+.product-img { background:var(--surface2); height:140px; display:flex; align-items:center; justify-content:center; font-size:52px; position:relative; }
+.product-badge { position:absolute; top:10px; left:10px; font-size:10px; font-family:'Space Mono',monospace; font-weight:700; padding:3px 8px; border-radius:4px; text-transform:uppercase; letter-spacing:.06em; border:1px solid; }
+.badge-popular { background:rgba(0,212,255,.15); border-color:var(--accent); color:var(--accent); }
+.badge-instock { background:rgba(0,196,140,.15); border-color:var(--green); color:var(--green); }
+.badge-sale { background:rgba(255,77,109,.15); border-color:var(--red); color:var(--red); }
+.badge-new { background:rgba(245,166,35,.15); border-color:var(--warn); color:var(--warn); }
+.product-body { padding:18px; flex:1; display:flex; flex-direction:column; }
+.product-category { font-family:'Space Mono',monospace; font-size:10px; color:var(--text-muted); text-transform:uppercase; letter-spacing:.1em; margin-bottom:5px; }
+.product-name { font-size:15px; font-weight:600; color:var(--text-bright); margin-bottom:4px; }
+.product-sequence { font-family:'Space Mono',monospace; font-size:10px; color:var(--text-muted); margin-bottom:10px; word-break:break-all; line-height:1.5; }
+.purity-row { display:flex; align-items:center; gap:8px; margin-bottom:12px; }
+.purity-bar-bg { flex:1; height:3px; background:var(--border); border-radius:99px; overflow:hidden; }
+.purity-bar-fill { height:100%; background:linear-gradient(90deg,var(--accent2),var(--accent)); border-radius:99px; }
+.purity-label { font-family:'Space Mono',monospace; font-size:10px; color:var(--green); white-space:nowrap; }
+.product-desc { font-size:12px; color:var(--text-muted); line-height:1.6; margin-bottom:14px; flex:1; }
+.product-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:auto; }
+.product-price { font-family:'Space Mono',monospace; font-size:18px; font-weight:700; color:var(--text-bright); }
+.product-price .unit { font-size:11px; color:var(--text-muted); font-weight:400; display:block; margin-top:1px; }
+.add-cart-btn { background:rgba(0,212,255,.1); border:1px solid rgba(0,212,255,.3); color:var(--accent); border-radius:8px; padding:7px 14px; font-family:'Space Grotesk',sans-serif; font-size:13px; font-weight:600; cursor:pointer; transition:all .2s; white-space:nowrap; }
+.add-cart-btn:hover { background:rgba(0,212,255,.2); border-color:var(--accent); }
+
+/* ─── FEATURES ─── */
+.features-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+.feature-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:22px 18px; text-align:center; }
+.feature-icon { font-size:28px; margin-bottom:10px; display:block; }
+.feature-title { font-size:14px; font-weight:600; color:var(--text-bright); margin-bottom:5px; }
+.feature-desc { font-size:12px; color:var(--text-muted); line-height:1.5; }
+
+/* ─── FOOTER ─── */
+footer { background:var(--surface); border-top:1px solid var(--border); padding:44px 40px 28px; }
+.footer-inner { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:40px; margin-bottom:36px; }
+.footer-brand p { font-size:12px; color:var(--text-muted); line-height:1.7; margin-top:10px; max-width:260px; }
+.footer-col h4 { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.1em; color:var(--text-bright); margin-bottom:14px; font-family:'Space Mono',monospace; }
+.footer-col ul { list-style:none; }
+.footer-col ul li { margin-bottom:9px; }
+.footer-col ul a { color:var(--text-muted); text-decoration:none; font-size:13px; transition:color .2s; }
+.footer-col ul a:hover { color:var(--text-bright); }
+.footer-bottom { max-width:1200px; margin:0 auto; border-top:1px solid var(--border); padding-top:22px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+.footer-legal { font-size:11px; color:var(--text-muted); font-family:'Space Mono',monospace; }
+.footer-legal a { color:var(--accent); text-decoration:none; }
+
+/* ─── CART ─── */
+.cart-overlay { position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:200; display:none; align-items:flex-start; justify-content:flex-end; }
+.cart-overlay.open { display:flex; }
+.cart-panel { background:var(--surface); width:400px; height:100vh; border-left:1px solid var(--border); display:flex; flex-direction:column; }
+.cart-header { padding:22px 24px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; }
+.cart-header h3 { font-size:17px; font-weight:600; color:var(--text-bright); }
+.close-btn { background:none; border:none; color:var(--text-muted); font-size:20px; cursor:pointer; }
+.close-btn:hover { color:var(--text-bright); }
+.cart-items { flex:1; overflow-y:auto; padding:16px 22px; }
+.cart-empty { text-align:center; color:var(--text-muted); padding:50px 20px; font-size:14px; }
+.cart-item { display:flex; gap:12px; padding:14px 0; border-bottom:1px solid var(--border); align-items:center; }
+.cart-item-icon { width:44px; height:44px; background:var(--surface2); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; }
+.cart-item-info { flex:1; }
+.cart-item-name { font-size:13px; font-weight:600; color:var(--text-bright); margin-bottom:2px; }
+.cart-item-price { font-family:'Space Mono',monospace; font-size:12px; color:var(--accent); }
+.cart-item-qty { display:flex; align-items:center; gap:7px; margin-top:6px; }
+.qty-btn { background:var(--surface2); border:1px solid var(--border); color:var(--text); width:24px; height:24px; border-radius:5px; cursor:pointer; font-size:14px; display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk',sans-serif; }
+.qty-btn:hover { border-color:var(--accent); color:var(--accent); }
+.qty-num { font-family:'Space Mono',monospace; font-size:12px; color:var(--text-bright); min-width:18px; text-align:center; }
+.remove-item { background:none; border:none; color:var(--text-muted); cursor:pointer; font-size:15px; }
+.remove-item:hover { color:var(--red); }
+.cart-footer { padding:18px 22px; border-top:1px solid var(--border); }
+.cart-total { display:flex; justify-content:space-between; margin-bottom:14px; }
+.cart-total-label { font-size:13px; color:var(--text-muted); }
+.cart-total-val { font-family:'Space Mono',monospace; font-size:18px; font-weight:700; color:var(--text-bright); }
+.checkout-btn { width:100%; background:var(--accent); color:var(--bg); border:none; border-radius:8px; padding:13px; font-family:'Space Grotesk',sans-serif; font-size:14px; font-weight:600; cursor:pointer; }
+.checkout-btn:hover { opacity:.9; }
+.checkout-note { font-size:10px; color:var(--text-muted); text-align:center; margin-top:9px; font-family:'Space Mono',monospace; text-transform:uppercase; letter-spacing:.04em; }
+
+/* ─── TOAST ─── */
+.toast { position:fixed; bottom:28px; right:28px; background:var(--surface); border:1px solid var(--green); border-radius:10px; padding:13px 18px; display:flex; align-items:center; gap:10px; font-size:13px; color:var(--text-bright); z-index:400; transform:translateY(70px); opacity:0; transition:all .3s cubic-bezier(.34,1.56,.64,1); pointer-events:none; max-width:300px; }
+.toast.show { transform:translateY(0); opacity:1; }
+
+/* ═══════════════════════════════
+   ADMIN PANEL
+═══════════════════════════════ */
+.admin-overlay { position:fixed; inset:0; background:rgba(0,0,0,.75); z-index:500; display:none; }
+.admin-overlay.open { display:flex; }
+.admin-panel { background:var(--admin-bg); width:100%; max-width:980px; height:100vh; margin-left:auto; border-left:1px solid var(--admin-border); display:flex; flex-direction:column; overflow:hidden; }
+.admin-topbar { background:var(--admin-surface); border-bottom:1px solid var(--admin-border); padding:18px 28px; display:flex; align-items:center; justify-content:space-between; flex-shrink:0; }
+.admin-topbar-left { display:flex; align-items:center; gap:12px; }
+.admin-badge { background:rgba(0,212,255,.1); border:1px solid rgba(0,212,255,.3); color:var(--accent); font-family:'Space Mono',monospace; font-size:10px; padding:3px 10px; border-radius:4px; text-transform:uppercase; letter-spacing:.08em; }
+.admin-topbar h2 { font-size:17px; font-weight:600; color:var(--text-bright); }
+.admin-body { display:flex; flex:1; overflow:hidden; }
+
+/* Admin sidebar */
+.admin-sidebar { width:200px; border-right:1px solid var(--admin-border); padding:20px 0; flex-shrink:0; background:var(--admin-surface); }
+.admin-nav-item { display:flex; align-items:center; gap:10px; padding:11px 20px; font-size:13px; font-weight:500; color:var(--text-muted); cursor:pointer; transition:all .15s; border-left:3px solid transparent; }
+.admin-nav-item:hover { color:var(--text-bright); background:rgba(255,255,255,.03); }
+.admin-nav-item.active { color:var(--accent); background:rgba(0,212,255,.06); border-left-color:var(--accent); }
+.admin-nav-icon { font-size:16px; }
+.admin-nav-divider { height:1px; background:var(--admin-border); margin:10px 0; }
+
+/* Admin content */
+.admin-content { flex:1; overflow-y:auto; padding:28px; }
+
+/* Tab panes */
+.tab-pane { display:none; }
+.tab-pane.active { display:block; }
+
+/* Products tab */
+.admin-section-bar { display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; flex-wrap:wrap; gap:12px; }
+.admin-section-bar h3 { font-size:16px; font-weight:600; color:var(--text-bright); }
+.admin-search { background:var(--admin-surface); border:1px solid var(--admin-border); border-radius:8px; padding:8px 14px; font-family:'Space Grotesk',sans-serif; font-size:13px; color:var(--text); outline:none; width:220px; }
+.admin-search::placeholder { color:var(--text-muted); }
+.admin-search:focus { border-color:var(--accent); }
+
+/* Product table */
+.product-table { width:100%; border-collapse:collapse; }
+.product-table th { font-family:'Space Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:.08em; color:var(--text-muted); padding:10px 14px; border-bottom:1px solid var(--admin-border); text-align:left; font-weight:400; }
+.product-table td { padding:12px 14px; border-bottom:1px solid var(--admin-border); font-size:13px; color:var(--text); vertical-align:middle; }
+.product-table tr:hover td { background:rgba(255,255,255,.02); }
+.product-table .product-icon-cell { font-size:22px; }
+.product-table .product-name-cell { font-weight:600; color:var(--text-bright); }
+.product-table .price-cell { font-family:'Space Mono',monospace; color:var(--accent); }
+.product-table .purity-cell { font-family:'Space Mono',monospace; color:var(--green); font-size:12px; }
+.table-actions { display:flex; gap:6px; }
+
+/* Drag handle */
+.drag-handle { cursor:grab; color:var(--text-muted); font-size:14px; padding:4px; }
+.drag-handle:active { cursor:grabbing; }
+.product-table tr.dragging { opacity:.4; }
+.product-table tr.drag-over td { border-top:2px solid var(--accent); }
+
+/* Form modal */
+.form-overlay { position:fixed; inset:0; background:rgba(0,0,0,.7); z-index:600; display:none; align-items:center; justify-content:center; padding:20px; }
+.form-overlay.open { display:flex; }
+.form-modal { background:var(--admin-surface); border:1px solid var(--admin-border); border-radius:16px; width:100%; max-width:580px; max-height:90vh; overflow-y:auto; }
+.form-modal-header { padding:22px 26px; border-bottom:1px solid var(--admin-border); display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; background:var(--admin-surface); z-index:1; }
+.form-modal-header h3 { font-size:17px; font-weight:600; color:var(--text-bright); }
+.form-body { padding:24px 26px; }
+.form-row { margin-bottom:18px; }
+.form-row-2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:18px; }
+.form-label { display:block; font-size:12px; font-weight:600; color:var(--text-muted); text-transform:uppercase; letter-spacing:.06em; margin-bottom:7px; font-family:'Space Mono',monospace; }
+.form-input { width:100%; background:var(--admin-bg); border:1px solid var(--admin-border); border-radius:8px; padding:10px 14px; font-family:'Space Grotesk',sans-serif; font-size:14px; color:var(--text); outline:none; transition:border-color .2s; }
+.form-input:focus { border-color:var(--accent); }
+.form-input::placeholder { color:var(--text-muted); }
+textarea.form-input { resize:vertical; min-height:80px; }
+select.form-input { cursor:pointer; }
+.form-input option { background:var(--admin-bg); }
+.icon-picker { display:grid; grid-template-columns:repeat(8,1fr); gap:6px; margin-top:6px; }
+.icon-opt { background:var(--admin-bg); border:1px solid var(--admin-border); border-radius:7px; padding:8px; font-size:18px; cursor:pointer; text-align:center; transition:all .15s; }
+.icon-opt:hover { border-color:var(--text-muted); }
+.icon-opt.selected { border-color:var(--accent); background:rgba(0,212,255,.1); }
+.badge-picker { display:flex; gap:8px; flex-wrap:wrap; margin-top:6px; }
+.badge-opt { padding:5px 12px; border-radius:6px; font-size:12px; font-family:'Space Mono',monospace; cursor:pointer; border:1px solid; transition:opacity .15s; opacity:.5; }
+.badge-opt.selected { opacity:1; }
+.badge-opt-popular { background:rgba(0,212,255,.12); border-color:var(--accent); color:var(--accent); }
+.badge-opt-instock { background:rgba(0,196,140,.12); border-color:var(--green); color:var(--green); }
+.badge-opt-sale { background:rgba(255,77,109,.12); border-color:var(--red); color:var(--red); }
+.badge-opt-new { background:rgba(245,166,35,.12); border-color:var(--warn); color:var(--warn); }
+.badge-opt-none { background:var(--admin-bg); border-color:var(--admin-border); color:var(--text-muted); }
+.form-actions { display:flex; justify-content:flex-end; gap:10px; padding:18px 26px; border-top:1px solid var(--admin-border); }
+
+/* Settings tab */
+.settings-section { background:var(--admin-surface); border:1px solid var(--admin-border); border-radius:12px; padding:22px; margin-bottom:20px; }
+.settings-section h4 { font-size:14px; font-weight:600; color:var(--text-bright); margin-bottom:16px; }
+.settings-section p { font-size:12px; color:var(--text-muted); margin-bottom:14px; line-height:1.6; }
+
+/* Stats tab */
+.stats-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:24px; }
+.stat-card { background:var(--admin-surface); border:1px solid var(--admin-border); border-radius:10px; padding:18px; }
+.stat-card-label { font-family:'Space Mono',monospace; font-size:10px; color:var(--text-muted); text-transform:uppercase; letter-spacing:.08em; margin-bottom:8px; }
+.stat-card-val { font-family:'Space Mono',monospace; font-size:26px; font-weight:700; color:var(--text-bright); }
+.stat-card-sub { font-size:11px; color:var(--text-muted); margin-top:4px; }
+
+/* Confirm dialog */
+.confirm-overlay { position:fixed; inset:0; background:rgba(0,0,0,.7); z-index:700; display:none; align-items:center; justify-content:center; }
+.confirm-overlay.open { display:flex; }
+.confirm-box { background:var(--admin-surface); border:1px solid var(--admin-border); border-radius:14px; padding:28px; max-width:380px; width:100%; text-align:center; }
+.confirm-box h4 { font-size:17px; font-weight:600; color:var(--text-bright); margin-bottom:10px; }
+.confirm-box p { font-size:13px; color:var(--text-muted); margin-bottom:22px; line-height:1.5; }
+.confirm-actions { display:flex; gap:10px; justify-content:center; }
+
+/* Responsive */
+@media (max-width:860px) {
+  h1 { font-size:34px; }
+  .hero { grid-template-columns:1fr; gap:36px; padding:40px 20px; }
+  .product-grid { grid-template-columns:repeat(2,1fr); }
+  .features-grid { grid-template-columns:repeat(2,1fr); }
+  .footer-inner { grid-template-columns:1fr 1fr; }
+  nav ul { display:none; }
+  .admin-sidebar { display:none; }
+  .admin-panel { max-width:100%; }
+  .form-row-2 { grid-template-columns:1fr; }
+  .stats-grid { grid-template-columns:1fr 1fr; }
+}
+@media (max-width:580px) {
+  .section { padding:0 18px; }
+  .disclaimer-box { padding:0 18px; }
+  .product-grid { grid-template-columns:1fr; }
+  .features-grid { grid-template-columns:1fr; }
+  .footer-inner { grid-template-columns:1fr; }
+  footer { padding:36px 18px 24px; }
+  .cart-panel { width:100vw; }
+  .stats-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- DISCLAIMER BANNER -->
+<div class="disclaimer-banner">⚠ FOR RESEARCH USE ONLY — NOT FOR HUMAN CONSUMPTION — SOLD TO LICENSED RESEARCHERS &amp; INSTITUTIONS ONLY</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-icon">🧬</div>
+    <span class="logo-text">Peptide<span>Lab</span></span>
+  </a>
+  <ul>
+    <li><a href="#products">Catalog</a></li>
+    <li><a href="#features">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="admin-toggle" onclick="openAdmin()">⚙ Manage Products</button>
+    <button class="cart-btn" onclick="openCart()">🛒 Cart <span class="cart-count" id="cart-count">0</span></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <div class="hero-eyebrow">Research Grade Supply</div>
+    <h1>Precision <em>Peptides</em> for Serious Science</h1>
+    <p class="hero-desc">High-purity synthetic peptides manufactured under rigorous quality controls. Certificate of Analysis included with every order. Exclusively for in-vitro research applications.</p>
+    <div class="hero-cta">
+      <a href="#products" class="btn-primary" style="font-size:15px;padding:13px 26px;">Browse Catalog</a>
+      <a href="#features" class="btn-outline">Our Standards</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="molecule-label">Structural representation · GLP-1 receptor agonist</div>
+    <svg display="block" width="100%" height="130" viewBox="0 0 260 130">
+      <defs><radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#00d4ff" stop-opacity="0.5"/><stop offset="100%" stop-color="#00d4ff" stop-opacity="0"/></radialGradient></defs>
+      <path d="M 20 80 C 50 40, 80 120, 110 75 S 170 35, 200 75 S 230 95, 250 65" stroke="#00d4ff" stroke-width="2" fill="none" opacity=".6"/>
+      <circle cx="20" cy="80" r="7" fill="#0a0e14" stroke="#00d4ff" stroke-width="2"/>
+      <circle cx="65" cy="52" r="5" fill="#0a0e14" stroke="#0099cc" stroke-width="2"/>
+      <circle cx="110" cy="75" r="7" fill="#0a0e14" stroke="#00d4ff" stroke-width="2"/>
+      <circle cx="155" cy="50" r="5" fill="#0a0e14" stroke="#0099cc" stroke-width="2"/>
+      <circle cx="200" cy="75" r="7" fill="#0a0e14" stroke="#00d4ff" stroke-width="2"/>
+      <circle cx="250" cy="65" r="5" fill="#0a0e14" stroke="#0099cc" stroke-width="2"/>
+      <line x1="20" y1="80" x2="20" y2="106" stroke="#1e3a4a" stroke-width="1.5"/>
+      <circle cx="20" cy="113" r="4" fill="#0a0e14" stroke="#1e3a4a" stroke-width="1.5"/>
+      <line x1="110" y1="75" x2="110" y2="108" stroke="#1e3a4a" stroke-width="1.5"/>
+      <circle cx="110" cy="115" r="4" fill="#0a0e14" stroke="#1e3a4a" stroke-width="1.5"/>
+      <line x1="200" y1="75" x2="200" y2="106" stroke="#1e3a4a" stroke-width="1.5"/>
+      <circle cx="200" cy="113" r="4" fill="#0a0e14" stroke="#1e3a4a" stroke-width="1.5"/>
+      <text x="12" y="44" fill="#6b7f96" font-size="8" font-family="Space Mono">His</text>
+      <text x="102" y="44" fill="#6b7f96" font-size="8" font-family="Space Mono">Ala</text>
+      <text x="192" y="44" fill="#6b7f96" font-size="8" font-family="Space Mono">Glu</text>
+      <circle cx="130" cy="70" r="90" fill="url(#glow)" opacity=".25"/>
+    </svg>
+    <div class="stats-row">
+      <div class="stat"><span class="stat-num">98%+</span><span class="stat-label">Purity</span></div>
+      <div class="stat"><span class="stat-num">HPLC</span><span class="stat-label">Verified</span></div>
+      <div class="stat"><span class="stat-num">MS</span><span class="stat-label">Confirmed</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- DISCLAIMER BOX -->
+<div class="disclaimer-box">
+  <div class="disclaimer-inner">
+    <span class="disclaimer-icon">⚠️</span>
+    <div class="disclaimer-text">
+      <h3>Research Use Only — Legal Notice</h3>
+      <p>All compounds sold by PeptideLab Research Supply Co. are intended exclusively for in-vitro scientific research conducted by qualified researchers in laboratory settings. These products are not approved by the FDA or any regulatory body for human or veterinary use, therapeutic application, or dietary consumption. By purchasing, you certify that you are a licensed researcher or represent an accredited research institution and will use these materials solely for lawful scientific purposes.</p>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<div class="section" id="products">
+  <div class="section-header">
+    <h2>Research Compounds</h2>
+    <span id="product-count" style="font-family:'Space Mono',monospace;font-size:12px;color:var(--text-muted);"></span>
+  </div>
+  <div class="filter-bar" id="filter-bar"></div>
+  <div class="product-grid" id="product-grid"></div>
+  <div id="empty-state" style="display:none;text-align:center;padding:60px 20px;color:var(--text-muted);font-size:14px;">No compounds match this filter.</div>
+</div>
+
+<!-- FEATURES -->
+<div class="section" id="features">
+  <div class="section-header"><h2>Why Researchers Choose Us</h2></div>
+  <div class="features-grid">
+    <div class="feature-card"><span class="feature-icon">📄</span><div class="feature-title">Full CoA Included</div><div class="feature-desc">Certificate of Analysis with every batch — HPLC chromatogram and mass spectrum.</div></div>
+    <div class="feature-card"><span class="feature-icon">🧊</span><div class="feature-title">Cold-Chain Shipping</div><div class="feature-desc">Temperature-controlled packaging ensures compound integrity from our lab to yours.</div></div>
+    <div class="feature-card"><span class="feature-icon">⚙️</span><div class="feature-title">Custom Synthesis</div><div class="feature-desc">Need a specific sequence? Our team handles custom orders from 50 mg upward.</div></div>
+    <div class="feature-card"><span class="feature-icon">🔒</span><div class="feature-title">Compliant Sales</div><div class="feature-desc">All sales subject to institutional verification. Compounds sold in compliance with applicable law.</div></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo"><div class="logo-icon">🧬</div><span class="logo-text">Peptide<span style="color:var(--accent)">Lab</span></span></div>
+      <p>High-purity synthetic peptides for in-vitro research. Not for human consumption.</p>
+    </div>
+    <div class="footer-col"><h4>Catalog</h4><ul><li><a href="#">Growth Factors</a></li><li><a href="#">Metabolic</a></li><li><a href="#">Signaling</a></li><li><a href="#">Custom Synthesis</a></li></ul></div>
+    <div class="footer-col"><h4>Support</h4><ul><li><a href="#">Order Status</a></li><li><a href="#">CoA Download</a></li><li><a href="#">Protocol Library</a></li><li><a href="#">Contact Us</a></li></ul></div>
+    <div class="footer-col"><h4>Legal</h4><ul><li><a href="#">Terms of Sale</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Research Policy</a></li><li><a href="#">Compliance</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-legal">© 2026 PeptideLab Research Supply Co.</div>
+    <div class="footer-legal"><a href="#">NOT FOR HUMAN CONSUMPTION</a> · FOR RESEARCH USE ONLY</div>
+  </div>
+</footer>
+
+<!-- CART -->
+<div class="cart-overlay" id="cart-overlay" onclick="if(event.target===this)closeCart()">
+  <div class="cart-panel">
+    <div class="cart-header"><h3>Cart</h3><button class="close-btn" onclick="closeCart()">✕</button></div>
+    <div class="cart-items" id="cart-items"><div class="cart-empty">No items in cart</div></div>
+    <div class="cart-footer" id="cart-footer" style="display:none">
+      <div class="cart-total"><span class="cart-total-label">Subtotal</span><span class="cart-total-val" id="cart-total">$0.00</span></div>
+      <button class="checkout-btn" onclick="showToast('Checkout coming soon!')">Proceed to Checkout</button>
+      <div class="checkout-note">Research use only · Institutional verification required</div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><span>✓</span><span id="toast-msg"></span></div>
+
+<!-- ═══════════ ADMIN PANEL ═══════════ -->
+<div class="admin-overlay" id="admin-overlay" onclick="if(event.target===this)closeAdmin()">
+  <div class="admin-panel">
+    <div class="admin-topbar">
+      <div class="admin-topbar-left">
+        <span class="admin-badge">Admin</span>
+        <h2>Product Management</h2>
+      </div>
+      <button class="close-btn" onclick="closeAdmin()">✕</button>
+    </div>
+    <div class="admin-body">
+      <!-- Sidebar -->
+      <div class="admin-sidebar">
+        <div class="admin-nav-item active" onclick="switchTab('products',this)"><span class="admin-nav-icon">📦</span> Products</div>
+        <div class="admin-nav-item" onclick="switchTab('stats',this)"><span class="admin-nav-icon">📊</span> Overview</div>
+        <div class="admin-nav-divider"></div>
+        <div class="admin-nav-item" onclick="switchTab('import',this)"><span class="admin-nav-icon">📥</span> Import / Export</div>
+      </div>
+      <!-- Content -->
+      <div class="admin-content">
+
+        <!-- PRODUCTS TAB -->
+        <div class="tab-pane active" id="tab-products">
+          <div class="admin-section-bar">
+            <h3>All Products (<span id="admin-product-count">0</span>)</h3>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+              <input class="admin-search" type="text" placeholder="Search…" oninput="adminSearch(this.value)" id="admin-search-input">
+              <button class="btn-primary" onclick="openForm()">＋ Add Product</button>
+            </div>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="product-table" id="admin-table">
+              <thead>
+                <tr>
+                  <th style="width:32px;"></th>
+                  <th></th>
+                  <th>Name</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Unit</th>
+                  <th>Purity</th>
+                  <th>Badge</th>
+                  <th style="width:100px;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-tbody"></tbody>
+            </table>
+          </div>
+          <p style="font-size:11px;color:var(--text-muted);margin-top:14px;font-family:'Space Mono',monospace;">DRAG ROWS TO REORDER · CHANGES SAVE AUTOMATICALLY</p>
+        </div>
+
+        <!-- STATS TAB -->
+        <div class="tab-pane" id="tab-stats">
+          <h3 style="font-size:16px;font-weight:600;color:var(--text-bright);margin-bottom:20px;">Store Overview</h3>
+          <div class="stats-grid" id="admin-stats"></div>
+        </div>
+
+        <!-- IMPORT/EXPORT TAB -->
+        <div class="tab-pane" id="tab-import">
+          <h3 style="font-size:16px;font-weight:600;color:var(--text-bright);margin-bottom:20px;">Import / Export</h3>
+          <div class="settings-section">
+            <h4>Export Products</h4>
+            <p>Download your entire product catalog as a JSON file. Use this to back up your data or migrate to another system.</p>
+            <button class="btn-primary" onclick="exportProducts()">⬇ Download JSON</button>
+          </div>
+          <div class="settings-section">
+            <h4>Import Products</h4>
+            <p>Upload a previously exported JSON file to restore or bulk-load products. <strong style="color:var(--warn);">Warning: this will replace all current products.</strong></p>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+              <input type="file" accept=".json" id="import-file" style="display:none" onchange="importProducts(event)">
+              <button class="btn-ghost" onclick="document.getElementById('import-file').click()">⬆ Choose JSON File</button>
+            </div>
+          </div>
+          <div class="settings-section">
+            <h4>Reset to Defaults</h4>
+            <p>Restore the default product catalog. All custom changes will be lost.</p>
+            <button class="btn-danger" onclick="confirmReset()">Reset Catalog</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FORM MODAL -->
+<div class="form-overlay" id="form-overlay" onclick="if(event.target===this)closeForm()">
+  <div class="form-modal">
+    <div class="form-modal-header">
+      <h3 id="form-title">Add Product</h3>
+      <button class="close-btn" onclick="closeForm()">✕</button>
+    </div>
+    <div class="form-body">
+      <input type="hidden" id="f-id">
+      <div class="form-row">
+        <label class="form-label">Product Name *</label>
+        <input class="form-input" id="f-name" type="text" placeholder="e.g. BPC-157">
+      </div>
+      <div class="form-row-2">
+        <div>
+          <label class="form-label">Category *</label>
+          <select class="form-input" id="f-category">
+            <option value="growth">Growth Factors</option>
+            <option value="metabolic">Metabolic</option>
+            <option value="signaling">Signaling</option>
+            <option value="nootropic">Nootropic</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label">Icon</label>
+          <div class="icon-picker" id="icon-picker"></div>
+        </div>
+      </div>
+      <div class="form-row">
+        <label class="form-label">Amino Acid Sequence</label>
+        <input class="form-input" id="f-sequence" type="text" placeholder="e.g. GEPPPGKPADDAGLV">
+      </div>
+      <div class="form-row">
+        <label class="form-label">Description *</label>
+        <textarea class="form-input" id="f-desc" placeholder="Brief research description…"></textarea>
+      </div>
+      <div class="form-row-2">
+        <div>
+          <label class="form-label">Price (USD) *</label>
+          <input class="form-input" id="f-price" type="number" step="0.01" min="0" placeholder="49.99">
+        </div>
+        <div>
+          <label class="form-label">Unit / Size *</label>
+          <input class="form-input" id="f-unit" type="text" placeholder="e.g. 5 mg">
+        </div>
+      </div>
+      <div class="form-row">
+        <label class="form-label">Purity % *</label>
+        <input class="form-input" id="f-purity" type="number" step="0.1" min="0" max="100" placeholder="98.5">
+      </div>
+      <div class="form-row">
+        <label class="form-label">Badge</label>
+        <div class="badge-picker">
+          <div class="badge-opt badge-opt-none selected" data-badge="" onclick="selectBadge(this,'','')">None</div>
+          <div class="badge-opt badge-opt-popular" data-badge="popular" onclick="selectBadge(this,'popular','Popular')">Popular</div>
+          <div class="badge-opt badge-opt-instock" data-badge="instock" onclick="selectBadge(this,'instock','In Stock')">In Stock</div>
+          <div class="badge-opt badge-opt-sale" data-badge="sale" onclick="selectBadge(this,'sale','Sale')">Sale</div>
+          <div class="badge-opt badge-opt-new" data-badge="new" onclick="selectBadge(this,'new','New')">New</div>
+        </div>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn-ghost" onclick="closeForm()">Cancel</button>
+      <button class="btn-primary" onclick="saveProduct()">Save Product</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM DIALOG -->
+<div class="confirm-overlay" id="confirm-overlay">
+  <div class="confirm-box">
+    <h4 id="confirm-title">Are you sure?</h4>
+    <p id="confirm-msg">This action cannot be undone.</p>
+    <div class="confirm-actions">
+      <button class="btn-ghost" onclick="closeConfirm()">Cancel</button>
+      <button class="btn-danger" id="confirm-ok" onclick="">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── DEFAULT DATA ───────────────────────────────────────────
+const DEFAULT_PRODUCTS = [
+  { id:1, name:"BPC-157", category:"signaling", categoryLabel:"Signaling Peptide", sequence:"GEPPPGKPADDAGLV", desc:"Pentadecapeptide derived from human gastric juice. Widely studied in connective tissue and angiogenesis in-vitro models.", price:49.99, unit:"5 mg", purity:99, badge:"popular", badgeLabel:"Popular", icon:"🔬" },
+  { id:2, name:"TB-500 (Thymosin β-4)", category:"signaling", categoryLabel:"Signaling Peptide", sequence:"SDKPDMAEIEKFDKSKLKKTETQ", desc:"Naturally occurring 43-amino acid peptide studied for its role in actin regulation and cytoskeletal dynamics.", price:74.99, unit:"5 mg", purity:98.5, badge:"instock", badgeLabel:"In Stock", icon:"🧬" },
+  { id:3, name:"IGF-1 LR3", category:"growth", categoryLabel:"Growth Factor", sequence:"MFPAMPLLGAELVDAEFPAMQLRR…", desc:"Long R3 analog of Insulin-like Growth Factor 1. Used extensively in cell proliferation and differentiation assays.", price:129.99, unit:"1 mg", purity:98, badge:"", badgeLabel:"", icon:"⚗️" },
+  { id:4, name:"Semax", category:"nootropic", categoryLabel:"Nootropic Peptide", sequence:"MEHFPGP", desc:"Heptapeptide analogue of ACTH(4-10). Subject of numerous neurotrophic factor and neuroprotection in-vitro studies.", price:39.99, unit:"50 mg", purity:99.2, badge:"sale", badgeLabel:"Sale", icon:"🧪" },
+  { id:5, name:"Hexarelin", category:"growth", categoryLabel:"Growth Factor", sequence:"His-D-2MeTrp-Ala-Trp-D-Phe-Lys", desc:"Synthetic hexapeptide GHS-R agonist used in research modeling pituitary signaling and GH secretagogue pathways.", price:59.99, unit:"5 mg", purity:98.7, badge:"instock", badgeLabel:"In Stock", icon:"🔬" },
+  { id:6, name:"GLP-1 (7-37)", category:"metabolic", categoryLabel:"Metabolic Peptide", sequence:"HAEGTFTSDVSSYLEGQAAKEFIAWLVKGR", desc:"Native 31-amino acid incretin hormone fragment. Central to metabolic and pancreatic beta-cell signaling research.", price:89.99, unit:"1 mg", purity:97.8, badge:"popular", badgeLabel:"Popular", icon:"🧬" }
+];
+
+const CATEGORY_LABELS = { growth:"Growth Factor", metabolic:"Metabolic Peptide", signaling:"Signaling Peptide", nootropic:"Nootropic Peptide", other:"Other" };
+const ICONS = ["🔬","🧬","⚗️","🧪","💉","🩺","🔭","🧫","🧲","💊","🌡️","🔵","🟢","⭐","🟡","🔴"];
+
+// ─── STATE ───────────────────────────────────────────────────
+let products = loadProducts();
+let cart = [];
+let activeFilter = 'all';
+let selectedBadge = { badge:'', label:'' };
+let selectedIcon = '🔬';
+let editingId = null;
+let confirmCallback = null;
+let dragSrc = null;
+
+function loadProducts() {
+  try {
+    const s = localStorage.getItem('pl_products');
+    return s ? JSON.parse(s) : JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+  } catch(e) { return JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)); }
+}
+
+function saveProducts() {
+  localStorage.setItem('pl_products', JSON.stringify(products));
+}
+
+function nextId() {
+  return products.length ? Math.max(...products.map(p=>p.id)) + 1 : 1;
+}
+
+// ─── STORE RENDER ────────────────────────────────────────────
+function renderStore() {
+  renderFilters();
+  renderProductGrid();
+  updateProductCount();
+}
+
+function renderFilters() {
+  const cats = [...new Set(products.map(p => p.category))];
+  const bar = document.getElementById('filter-bar');
+  bar.innerHTML = `<button class="filter-chip ${activeFilter==='all'?'active':''}" onclick="setFilter('all',this)">All</button>`
+    + cats.map(c => `<button class="filter-chip ${activeFilter===c?'active':''}" onclick="setFilter('${c}',this)">${CATEGORY_LABELS[c]||c}</button>`).join('');
+}
+
+function setFilter(f, el) {
+  activeFilter = f;
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  renderProductGrid();
+}
+
+function renderProductGrid() {
+  const grid = document.getElementById('product-grid');
+  const empty = document.getElementById('empty-state');
+  const list = activeFilter === 'all' ? products : products.filter(p => p.category === activeFilter);
+  if (!list.length) { grid.style.display='none'; empty.style.display='block'; return; }
+  grid.style.display='grid'; empty.style.display='none';
+  grid.innerHTML = list.map(p => `
+    <div class="product-card">
+      <div class="product-img">
+        <span>${p.icon||'🔬'}</span>
+        ${p.badge ? `<span class="product-badge badge-${p.badge}">${p.badgeLabel}</span>` : ''}
+      </div>
+      <div class="product-body">
+        <div class="product-category">${p.categoryLabel||CATEGORY_LABELS[p.category]||p.category}</div>
+        <div class="product-name">${esc(p.name)}</div>
+        ${p.sequence ? `<div class="product-sequence">${esc(p.sequence)}</div>` : ''}
+        <div class="purity-row">
+          <div class="purity-bar-bg"><div class="purity-bar-fill" style="width:${p.purity}%"></div></div>
+          <div class="purity-label">${p.purity}% pure</div>
+        </div>
+        <div class="product-desc">${esc(p.desc)}</div>
+        <div class="product-footer">
+          <div class="product-price">$${Number(p.price).toFixed(2)}<span class="unit">${esc(p.unit)}</span></div>
+          <button class="add-cart-btn" onclick="addToCart(${p.id})">Add to Cart</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function updateProductCount() {
+  const n = products.length;
+  document.getElementById('product-count').textContent = n + ' compound' + (n!==1?'s':'');
+}
+
+// ─── CART ────────────────────────────────────────────────────
+function addToCart(id) {
+  const p = products.find(x => x.id===id);
+  if (!p) return;
+  const ex = cart.find(x => x.id===id);
+  if (ex) ex.qty++;
+  else cart.push({...p, qty:1});
+  updateCartUI();
+  showToast(`${p.name} added to cart`);
+}
+
+function changeQty(id, d) {
+  const item = cart.find(x => x.id===id);
+  if (!item) return;
+  item.qty += d;
+  if (item.qty <= 0) cart = cart.filter(x => x.id!==id);
+  updateCartUI();
+}
+
+function updateCartUI() {
+  const count = cart.reduce((s,x)=>s+x.qty,0);
+  document.getElementById('cart-count').textContent = count;
+  const itemsEl = document.getElementById('cart-items');
+  const footerEl = document.getElementById('cart-footer');
+  if (!cart.length) { itemsEl.innerHTML='<div class="cart-empty">No items in cart</div>'; footerEl.style.display='none'; return; }
+  footerEl.style.display='block';
+  itemsEl.innerHTML = cart.map(item=>`
+    <div class="cart-item">
+      <div class="cart-item-icon">${item.icon||'🔬'}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${esc(item.name)}</div>
+        <div class="cart-item-price">$${(item.price*item.qty).toFixed(2)}</div>
+        <div class="cart-item-qty">
+          <button class="qty-btn" onclick="changeQty(${item.id},-1)">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${item.id},1)">+</button>
+        </div>
+      </div>
+      <button class="remove-item" onclick="cart=cart.filter(x=>x.id!==${item.id});updateCartUI()">🗑</button>
+    </div>`).join('');
+  const total = cart.reduce((s,x)=>s+x.price*x.qty,0);
+  document.getElementById('cart-total').textContent = `$${total.toFixed(2)}`;
+}
+
+function openCart() { document.getElementById('cart-overlay').classList.add('open'); }
+function closeCart() { document.getElementById('cart-overlay').classList.remove('open'); }
+
+// ─── ADMIN PANEL ─────────────────────────────────────────────
+function openAdmin() { document.getElementById('admin-overlay').classList.add('open'); renderAdminTable(); renderAdminStats(); }
+function closeAdmin() { document.getElementById('admin-overlay').classList.remove('open'); }
+
+function switchTab(name, el) {
+  document.querySelectorAll('.tab-pane').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.admin-nav-item').forEach(i=>i.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  el.classList.add('active');
+  if (name==='stats') renderAdminStats();
+  if (name==='products') renderAdminTable();
+}
+
+let searchQuery = '';
+function adminSearch(val) { searchQuery = val.toLowerCase(); renderAdminTable(); }
+
+function renderAdminTable() {
+  const list = searchQuery
+    ? products.filter(p => p.name.toLowerCase().includes(searchQuery) || (p.category||'').toLowerCase().includes(searchQuery))
+    : products;
+  document.getElementById('admin-product-count').textContent = products.length;
+  const tbody = document.getElementById('admin-tbody');
+  if (!list.length) { tbody.innerHTML=`<tr><td colspan="9" style="text-align:center;padding:40px;color:var(--text-muted);">No products found.</td></tr>`; return; }
+  tbody.innerHTML = list.map(p=>`
+    <tr draggable="true" data-id="${p.id}" ondragstart="dragStart(event,${p.id})" ondragover="dragOver(event)" ondrop="dragDrop(event,${p.id})" ondragleave="dragLeave(event)">
+      <td><span class="drag-handle" title="Drag to reorder">⠿</span></td>
+      <td class="product-icon-cell">${p.icon||'🔬'}</td>
+      <td class="product-name-cell">${esc(p.name)}</td>
+      <td style="color:var(--text-muted)">${CATEGORY_LABELS[p.category]||p.category}</td>
+      <td class="price-cell">$${Number(p.price).toFixed(2)}</td>
+      <td style="font-size:12px;color:var(--text-muted)">${esc(p.unit)}</td>
+      <td class="purity-cell">${p.purity}%</td>
+      <td>${p.badge ? `<span class="product-badge badge-${p.badge}" style="position:relative;top:0;left:0;">${p.badgeLabel}</span>` : '<span style="color:var(--text-muted);font-size:12px;">—</span>'}</td>
+      <td><div class="table-actions">
+        <button class="icon-btn" title="Edit" onclick="openForm(${p.id})">✏️</button>
+        <button class="icon-btn" title="Duplicate" onclick="duplicateProduct(${p.id})">📋</button>
+        <button class="icon-btn" title="Delete" onclick="deleteProduct(${p.id})" style="color:var(--red)">🗑</button>
+      </div></td>
+    </tr>`).join('');
+}
+
+// Drag & Drop reorder
+function dragStart(e, id) { dragSrc=id; e.currentTarget.classList.add('dragging'); e.dataTransfer.effectAllowed='move'; }
+function dragOver(e) { e.preventDefault(); e.currentTarget.classList.add('drag-over'); e.dataTransfer.dropEffect='move'; }
+function dragLeave(e) { e.currentTarget.classList.remove('drag-over'); }
+function dragDrop(e, targetId) {
+  e.preventDefault();
+  e.currentTarget.classList.remove('drag-over');
+  if (dragSrc===targetId) return;
+  const from = products.findIndex(p=>p.id===dragSrc);
+  const to = products.findIndex(p=>p.id===targetId);
+  if (from<0||to<0) return;
+  const [moved] = products.splice(from,1);
+  products.splice(to,0,moved);
+  saveProducts();
+  renderAdminTable();
+  renderStore();
+  showToast('Order updated');
+}
+
+// ─── FORM ────────────────────────────────────────────────────
+function openForm(id) {
+  editingId = id || null;
+  document.getElementById('form-title').textContent = id ? 'Edit Product' : 'Add Product';
+  buildIconPicker();
+  buildBadgePicker();
+  const f = id ? products.find(p=>p.id===id) : null;
+  document.getElementById('f-id').value = f ? f.id : '';
+  document.getElementById('f-name').value = f ? f.name : '';
+  document.getElementById('f-category').value = f ? f.category : 'signaling';
+  document.getElementById('f-sequence').value = f ? (f.sequence||'') : '';
+  document.getElementById('f-desc').value = f ? f.desc : '';
+  document.getElementById('f-price').value = f ? f.price : '';
+  document.getElementById('f-unit').value = f ? f.unit : '';
+  document.getElementById('f-purity').value = f ? f.purity : '';
+  selectedIcon = f ? (f.icon||'🔬') : '🔬';
+  selectedBadge = f ? { badge:f.badge||'', label:f.badgeLabel||'' } : { badge:'', label:'' };
+  refreshIconPicker();
+  refreshBadgePicker();
+  document.getElementById('form-overlay').classList.add('open');
+}
+
+function closeForm() { document.getElementById('form-overlay').classList.remove('open'); }
+
+function buildIconPicker() {
+  document.getElementById('icon-picker').innerHTML = ICONS.map(ic=>
+    `<div class="icon-opt" data-icon="${ic}" onclick="selectIcon(this,'${ic}')">${ic}</div>`).join('');
+}
+
+function refreshIconPicker() {
+  document.querySelectorAll('.icon-opt').forEach(el => {
+    el.classList.toggle('selected', el.dataset.icon===selectedIcon);
+  });
+}
+
+function selectIcon(el, ic) { selectedIcon=ic; refreshIconPicker(); }
+
+function buildBadgePicker() {} // static HTML
+
+function refreshBadgePicker() {
+  document.querySelectorAll('.badge-opt').forEach(el => {
+    el.classList.toggle('selected', el.dataset.badge===selectedBadge.badge);
+  });
+}
+
+function selectBadge(el, badge, label) {
+  selectedBadge = { badge, label };
+  refreshBadgePicker();
+}
+
+function saveProduct() {
+  const name = document.getElementById('f-name').value.trim();
+  const desc = document.getElementById('f-desc').value.trim();
+  const price = parseFloat(document.getElementById('f-price').value);
+  const unit = document.getElementById('f-unit').value.trim();
+  const purity = parseFloat(document.getElementById('f-purity').value);
+  const category = document.getElementById('f-category').value;
+
+  if (!name) { showToast('Product name is required'); return; }
+  if (!desc) { showToast('Description is required'); return; }
+  if (isNaN(price)||price<0) { showToast('Enter a valid price'); return; }
+  if (!unit) { showToast('Unit/size is required'); return; }
+  if (isNaN(purity)||purity<0||purity>100) { showToast('Enter a valid purity (0–100)'); return; }
+
+  const data = {
+    name, desc, price, unit, purity, category,
+    categoryLabel: CATEGORY_LABELS[category]||category,
+    sequence: document.getElementById('f-sequence').value.trim(),
+    icon: selectedIcon,
+    badge: selectedBadge.badge,
+    badgeLabel: selectedBadge.label
+  };
+
+  if (editingId) {
+    const idx = products.findIndex(p=>p.id===editingId);
+    if (idx>=0) products[idx] = { ...products[idx], ...data };
+    showToast(`${name} updated`);
+  } else {
+    data.id = nextId();
+    products.push(data);
+    showToast(`${name} added`);
+  }
+
+  saveProducts();
+  renderStore();
+  renderAdminTable();
+  closeForm();
+}
+
+function duplicateProduct(id) {
+  const p = products.find(x=>x.id===id);
+  if (!p) return;
+  const copy = { ...p, id:nextId(), name:p.name+' (Copy)' };
+  products.push(copy);
+  saveProducts();
+  renderAdminTable();
+  renderStore();
+  showToast(`Duplicated ${p.name}`);
+}
+
+function deleteProduct(id) {
+  const p = products.find(x=>x.id===id);
+  openConfirm(`Delete "${p?.name}"?`, 'This product will be removed from the catalog.', ()=>{
+    products = products.filter(x=>x.id!==id);
+    saveProducts();
+    renderAdminTable();
+    renderStore();
+    showToast('Product deleted');
+  });
+}
+
+// ─── STATS ───────────────────────────────────────────────────
+function renderAdminStats() {
+  const total = products.length;
+  const avgPrice = total ? (products.reduce((s,p)=>s+Number(p.price),0)/total).toFixed(2) : '0.00';
+  const avgPurity = total ? (products.reduce((s,p)=>s+Number(p.purity),0)/total).toFixed(1) : '0.0';
+  const cats = new Set(products.map(p=>p.category)).size;
+  const cartItems = cart.reduce((s,x)=>s+x.qty,0);
+  const cartVal = cart.reduce((s,x)=>s+x.price*x.qty,0).toFixed(2);
+  document.getElementById('admin-stats').innerHTML = `
+    <div class="stat-card"><div class="stat-card-label">Total Products</div><div class="stat-card-val">${total}</div><div class="stat-card-sub">${cats} categor${cats!==1?'ies':'y'}</div></div>
+    <div class="stat-card"><div class="stat-card-label">Avg. Price</div><div class="stat-card-val">$${avgPrice}</div><div class="stat-card-sub">per SKU</div></div>
+    <div class="stat-card"><div class="stat-card-label">Avg. Purity</div><div class="stat-card-val">${avgPurity}%</div><div class="stat-card-sub">across catalog</div></div>
+    <div class="stat-card"><div class="stat-card-label">Cart Items</div><div class="stat-card-val">${cartItems}</div><div class="stat-card-sub">in current session</div></div>
+    <div class="stat-card"><div class="stat-card-label">Cart Value</div><div class="stat-card-val">$${cartVal}</div><div class="stat-card-sub">current session</div></div>
+    <div class="stat-card"><div class="stat-card-label">With Badge</div><div class="stat-card-val">${products.filter(p=>p.badge).length}</div><div class="stat-card-sub">of ${total} products</div></div>
+  `;
+}
+
+// ─── IMPORT / EXPORT ─────────────────────────────────────────
+function exportProducts() {
+  const blob = new Blob([JSON.stringify(products, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'peptidelab-products.json';
+  a.click();
+  showToast('Catalog exported');
+}
+
+function importProducts(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const data = JSON.parse(ev.target.result);
+      if (!Array.isArray(data)) throw new Error('Invalid format');
+      openConfirm('Replace all products?', `This will load ${data.length} product(s) and replace everything currently in your catalog.`, ()=>{
+        products = data;
+        saveProducts();
+        renderStore();
+        renderAdminTable();
+        showToast(`Imported ${data.length} products`);
+      });
+    } catch(err) { showToast('Invalid JSON file'); }
+    e.target.value='';
+  };
+  reader.readAsText(file);
+}
+
+function confirmReset() {
+  openConfirm('Reset to defaults?', 'All custom products will be removed and replaced with the default catalog.', ()=>{
+    products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+    saveProducts();
+    renderStore();
+    renderAdminTable();
+    showToast('Catalog reset to defaults');
+  });
+}
+
+// ─── CONFIRM DIALOG ──────────────────────────────────────────
+function openConfirm(title, msg, cb) {
+  document.getElementById('confirm-title').textContent = title;
+  document.getElementById('confirm-msg').textContent = msg;
+  confirmCallback = cb;
+  document.getElementById('confirm-ok').onclick = ()=>{ closeConfirm(); cb(); };
+  document.getElementById('confirm-overlay').classList.add('open');
+}
+function closeConfirm() { document.getElementById('confirm-overlay').classList.remove('open'); }
+
+// ─── TOAST ───────────────────────────────────────────────────
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 2600);
+}
+
+// ─── UTILS ───────────────────────────────────────────────────
+function esc(s) {
+  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ─── INIT ────────────────────────────────────────────────────
+renderStore();
+</script>
+</body>
+</html>
